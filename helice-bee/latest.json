@@ -1,1 +1,23 @@
-{"version":"0.1.63","notes":"Automated Windows release from 44a1628aba7cd288f799f73fb8af2473d8ba2965.","pub_date":"2026-12-21T07:51:37.549Z","platforms":{"windows-x86_64":{"signature":"dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRTkJLMlFGVldPZzREaStJbHVTL1F1d0dIcWlUbU1YVHk3eXl2YTZ5Nzc0T2RIMlgzK1c4ekxDa1RWQXJxYXVuSm1naTg3VjZ3YS9LejZvTzZzL29DNlNLOFZTbU02NndjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM5NDkwCWZpbGU6SGVsaWNlQmVlXzAuMS42M194NjQtc2V0dXAuZXhlClhES1NhckRiWXJ5anBTL0w3R0p0VS96dVNKcjdHK2E0S2R2L1ZsYUdYZXRkMXhvU0lWalRCdVhVRUZJckFYU1BzZU5rU0xqd3gzdTU3VlF1cGJJR0J3PT0K","url":"https://kop-ter.github.io/helice-bee/HeliceBee_0.1.63_x64-setup.exe"},"windows-x86_64-nsis":{"signature":"dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRTkJLMlFGVldPZzREaStJbHVTL1F1d0dIcWlUbU1YVHk3eXl2YTZ5Nzc0T2RIMlgzK1c4ekxDa1RWQXJxYXVuSm1naTg3VjZ3YS9LejZvTzZzL29DNlNLOFZTbU02NndjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM5NDkwCWZpbGU6SGVsaWNlQmVlXzAuMS42M194NjQtc2V0dXAuZXhlClhES1NhckRiWXJ5anBTL0w3R0p0VS96dVNKcjdHK2E0S2R2L1ZsYUdYZXRkMXhvU0lWalRCdVhVRUZJckFYU1BzZU5rU0xqd3gzdTU3VlF1cGJJR0J3PT0K","url":"https://kop-ter.github.io/helice-bee/HeliceBee_0.1.63_x64-setup.exe"},"windows-x86_64-msi":{"signature":"dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRTkJLMlFGVldPZzlEVS9ZU0VTaDc3OTg1TXdBZ29yMmxYSldrOGFGL3E1VFBFcXpTWHg2MkliL3I2OXJUNTdKZFJERHc0MGVYV2ZTUGx3MjBXa2xDRzFudFBlMjlGbFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM5NDkwCWZpbGU6SGVsaWNlQmVlXzAuMS42M194NjRfZW4tVVMubXNpCmRDOGd4KzlTU3RuQ3Q5dmNlN0JqYUwrL1dONWhmeXJuRGkxRHg1RGpDb0padU4zaWZSTmp6cnY1RnRkdGt4WDJqVDRtaWdTVjVYVitHV09LSUNZNkFnPT0K","url":"https://kop-ter.github.io/helice-bee/HeliceBee_0.1.63_x64_en-US.msi"}}}
+{
+  "version": "0.1.63",
+  "notes": "Automated Windows release from 44a1628aba7cd288f799f73fb8af2473d8ba2965.",
+  "pub_date": "2026-12-21T07:51:37.549Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRTkJLMlFGVldPZzREaStJbHVTL1F1d0dIcWlUbU1YVHk3eXl2YTZ5Nzc0T2RIMlgzK1c4ekxDa1RWQXJxYXVuSm1naTg3VjZ3YS9LejZvTzZzL29DNlNLOFZTbU02NndjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM5NDkwCWZpbGU6SGVsaWNlQmVlXzAuMS42M194NjQtc2V0dXAuZXhlClhES1NhckRiWXJ5anBTL0w3R0p0VS96dVNKcjdHK2E0S2R2L1ZsYUdYZXRkMXhvU0lWalRCdVhVRUZJckFYU1BzZU5rU0xqd3gzdTU3VlF1cGJJR0J3PT0K",
+      "url": "https://kop-ter.github.io/helice-bee/HeliceBee_0.1.63_x64-setup.exe"
+    },
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRTkJLMlFGVldPZzREaStJbHVTL1F1d0dIcWlUbU1YVHk3eXl2YTZ5Nzc0T2RIMlgzK1c4ekxDa1RWQXJxYXVuSm1naTg3VjZ3YS9LejZvTzZzL29DNlNLOFZTbU02NndjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM5NDkwCWZpbGU6SGVsaWNlQmVlXzAuMS42M194NjQtc2V0dXAuZXhlClhES1NhckRiWXJ5anBTL0w3R0p0VS96dVNKcjdHK2E0S2R2L1ZsYUdYZXRkMXhvU0lWalRCdVhVRUZJckFYU1BzZU5rU0xqd3gzdTU3VlF1cGJJR0J3PT0K",
+      "url": "https://kop-ter.github.io/helice-bee/HeliceBee_0.1.63_x64-setup.exe"
+    },
+    "windows-x86_64-msi": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRTkJLMlFGVldPZzlEVS9ZU0VTaDc3OTg1TXdBZ29yMmxYSldrOGFGL3E1VFBFcXpTWHg2MkliL3I2OXJUNTdKZFJERHc0MGVYV2ZTUGx3MjBXa2xDRzFudFBlMjlGbFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM5NDkwCWZpbGU6SGVsaWNlQmVlXzAuMS42M194NjRfZW4tVVMubXNpCmRDOGd4KzlTU3RuQ3Q5dmNlN0JqYUwrL1dONWhmeXJuRGkxRHg1RGpDb0padU4zaWZSTmp6cnY1RnRkdGt4WDJqVDRtaWdTVjVYVitHV09LSUNZNkFnPT0K",
+      "url": "https://kop-ter.github.io/helice-bee/HeliceBee_0.1.63_x64_en-US.msi"
+    }
+  },
+  "linux": {
+    "version": "0.1.63",
+    "url": "https://kop-ter.github.io/helice-bee/helicebee-linux-x86_64-v0.1.63"
+  }
+}

@@ -22,41 +22,50 @@ if [ -f "$INSTALL_DIR/$BINARY_NAME" ]; then
     IS_UPDATE=true
 fi
 
-# ── System dependencies (fresh install only) ─────────────────────────────────
-if [ "$IS_UPDATE" = false ]; then
+# The graphical packages handle their own dependencies. This legacy installer
+# also needs a JSON reader when upgrading machines installed before jq was used.
+if [ "$IS_UPDATE" = false ] || ! command -v jq &>/dev/null; then
     echo "Installing system dependencies..."
     if command -v pacman &>/dev/null; then
-        sudo pacman -S --needed --noconfirm webkit2gtk-4.1 alsa-lib
+        sudo pacman -S --needed --noconfirm webkit2gtk-4.1 alsa-lib jq
     elif command -v apt-get &>/dev/null; then
-        sudo apt-get install -y libwebkit2gtk-4.1-0 libasound2
+        alsa=libasound2
+        if apt-cache show libasound2t64 2>/dev/null | grep -q '^Package: libasound2t64$'; then
+            alsa=libasound2t64
+        fi
+        sudo apt-get install -y libwebkit2gtk-4.1-0 "$alsa" jq
     elif command -v dnf &>/dev/null; then
-        sudo dnf install -y webkit2gtk4.1 alsa-lib
+        sudo dnf install -y webkit2gtk4.1 alsa-lib jq
     elif command -v zypper &>/dev/null; then
-        sudo zypper install -y libwebkit2gtk-4_1-0 libasound2
+        sudo zypper install -y libwebkit2gtk-4_1-0 libasound2 jq
     else
         echo "Warning: unknown package manager. Ensure webkit2gtk-4.1 and alsa-lib are installed."
     fi
+fi
+if ! command -v jq &>/dev/null; then
+    echo "The legacy installer requires jq to read release information." >&2
+    exit 1
 fi
 
 # ── Fetch latest version ──────────────────────────────────────────────────────
 echo "Fetching latest release..."
 LATEST_JSON=$(curl -fsSL "$PAGES_URL/latest.json")
-VERSION=$(echo "$LATEST_JSON" | python3 -c "import sys,json; latest=json.load(sys.stdin); print(latest.get('linux', {}).get('version') or latest.get('version', ''))")
-DOWNLOAD_URL=$(echo "$LATEST_JSON" | python3 -c "import sys,json; latest=json.load(sys.stdin); print(latest.get('linux', {}).get('url', ''))")
-
-if [ -z "$DOWNLOAD_URL" ] || [ -z "$VERSION" ]; then
+if ! VERSION=$(jq -er '(.linux.version | strings | select(length > 0)) // .version | strings | select(length > 0)' <<< "$LATEST_JSON") ||
+   ! DOWNLOAD_URL=$(jq -er '.linux.url | strings | select(startswith("https://"))' <<< "$LATEST_JSON"); then
     echo "Error: could not parse Linux release info from latest.json"
     exit 1
 fi
 
 echo "Downloading version $VERSION..."
-TMP=$(mktemp)
+mkdir -p "$INSTALL_DIR"
+TMP=$(mktemp "$INSTALL_DIR/.helicebee.XXXXXXXX")
+trap 'rm -f -- "$TMP"' EXIT
 curl -fsSL -o "$TMP" "$DOWNLOAD_URL"
 chmod +x "$TMP"
 
 # ── Install binary ────────────────────────────────────────────────────────────
-mkdir -p "$INSTALL_DIR"
 mv "$TMP" "$INSTALL_DIR/$BINARY_NAME"
+trap - EXIT
 echo "Installed to $INSTALL_DIR/$BINARY_NAME"
 
 # ── Icon ──────────────────────────────────────────────────────────────────────
